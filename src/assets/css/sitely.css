@@ -1,0 +1,1375 @@
+/**
+ * Sitely Official Theme Styles
+ * Digital Services Studio
+ * Brand Palette:
+ * - Midnight Navy: #101A33
+ * - Slate Navy: #1B2742
+ * - Cloud White: #F7F8FC
+ * - Graphite: #252B3A
+ * - Coral: #F06449
+ * - Soft Pink: #F472B6
+ */
+
+:root {
+  --sitely-midnight-navy: #101A33;
+  --sitely-slate-navy: #1B2742;
+  --sitely-cloud-white: #F7F8FC;
+  --sitely-graphite: #252B3A;
+  --sitely-coral: #F06449;
+  --sitely-soft-pink: #F472B6;
+}
+
+/* Base Body & Typography */
+body {
+  font-family: var(--bs-font-sans-serif);
+  color: #252B3A;
+  background-color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Background utilities */
+.bg-dark {
+  background-color: var(--sitely-midnight-navy) !important;
+}
+
+.bg-slate {
+  background-color: var(--sitely-slate-navy) !important;
+}
+
+.bg-light-gray {
+  background-color: var(--sitely-cloud-white) !important;
+}
+
+.bg-primary {
+  background-color: var(--sitely-coral) !important;
+}
+
+.text-primary {
+  color: var(--sitely-coral) !important;
+}
+
+.text-pink {
+  color: var(--sitely-soft-pink) !important;
+}
+
+.border-primary {
+  border-color: var(--sitely-coral) !important;
+}
+
+/* Fixed Header Glassmorphism */
+.header {
+  transition: all 0.35s ease;
+}
+
+.header.fixed-header {
+  padding: 16px 0 !important;
+  background-color: rgba(16, 26, 51, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 8px 32px rgba(16, 26, 51, 0.25) !important;
+  border-top-color: var(--sitely-coral) !important;
+}
+
+.header.fixed-header .logo .logo-white {
+  display: block !important;
+}
+
+.header.fixed-header .logo .logo-dark {
+  display: none !important;
+}
+
+.header.fixed-header .toggle-menu {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.header.fixed-header .toggle-menu .menu-icon {
+  color: #FFFFFF !important;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(16, 26, 51, 0.2);
+  border: 1px solid rgba(37, 43, 58, 0.1);
+  min-width: 320px;
+}
+
+.header-menu .header-item .header-link {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.header-menu .header-item .header-link:hover,
+.header-menu .header-item .header-link.active {
+  color: var(--sitely-coral) !important;
+  transform: translateX(4px);
+}
+
+/* Buttons */
+.btn {
+  background-color: var(--sitely-coral);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 14px rgba(240, 100, 73, 0.28);
+}
+
+.btn .btn-text {
+  color: #FFFFFF !important;
+}
+
+.btn:hover {
+  background-color: var(--sitely-midnight-navy) !important;
+  box-shadow: 0 6px 20px rgba(16, 26, 51, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+.btn:hover .btn-text {
+  color: #FFFFFF !important;
+}
+
+.btn .btn-icon {
+  background-color: #FFFFFF !important;
+  color: var(--sitely-midnight-navy) !important;
+}
+
+.btn-secondary {
+  background-color: var(--sitely-slate-navy);
+  border-color: var(--sitely-slate-navy);
+}
+
+.btn-outline-primary {
+  color: var(--sitely-coral);
+  border-color: var(--sitely-coral);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--sitely-coral);
+  color: #FFFFFF;
+}
+
+/* Hero Section Adjustments */
+.banner-section {
+  background-color: var(--sitely-midnight-navy);
+}
+
+.banner-section::before {
+  background: linear-gradient(180deg, rgba(16, 26, 51, 0.65) 0%, rgba(16, 26, 51, 0.90) 100%) !important;
+}
+
+.banner-inner-section {
+  background-color: var(--sitely-midnight-navy);
+}
+
+.banner-inner-section::before {
+  background: linear-gradient(180deg, rgba(16, 26, 51, 0.75) 0%, rgba(16, 26, 51, 0.92) 100%) !important;
+}
+
+/* Round Badge & Index Badges */
+.round-36 {
+  background-color: var(--sitely-coral) !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+}
+
+.badge.text-bg-dark {
+  background-color: var(--sitely-slate-navy) !important;
+  color: var(--sitely-cloud-white) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Portfolio Cards */
+.portfolio {
+  transition: transform 0.35s ease;
+}
+
+.portfolio:hover {
+  transform: translateY(-4px);
+}
+
+.portfolio-img {
+  border-radius: 18px;
+}
+
+.portfolio-img > img {
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.portfolio-img:hover > img {
+  transform: scale(1.05);
+}
+
+.portfolio-overlay {
+  background-color: rgba(16, 26, 51, 0.75) !important;
+  backdrop-filter: blur(4px);
+  border-radius: 18px;
+}
+
+.portfolio-overlay a {
+  background-color: var(--sitely-coral) !important;
+  box-shadow: 0 8px 24px rgba(240, 100, 73, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.portfolio-overlay a:hover {
+  transform: translate(-50%, -50%) scale(1.1) !important;
+}
+
+.portfolio-overlay a iconify-icon {
+  color: #FFFFFF !important;
+}
+
+.portfolio-details h3 {
+  font-weight: 700;
+  color: var(--sitely-midnight-navy);
+}
+
+.portfolio-details .badge {
+  background-color: rgba(37, 43, 58, 0.05);
+  color: var(--sitely-graphite) !important;
+  border-color: rgba(37, 43, 58, 0.15) !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Services Tabs */
+.services {
+  background-color: var(--sitely-midnight-navy) !important;
+}
+
+.services-tab .tab-content img {
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.services-tab .nav-tabs .nav-item .nav-link {
+  color: rgba(255, 255, 255, 0.65) !important;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.services-tab .nav-tabs .nav-item .nav-link:hover {
+  color: #FFFFFF !important;
+}
+
+.services-tab .nav-tabs .nav-item .nav-link.active {
+  color: var(--sitely-coral) !important;
+}
+
+/* Cards */
+.card.bg-primary {
+  background: linear-gradient(145deg, #F06449 0%, #D84A30 100%) !important;
+  border: none;
+  border-radius: 24px;
+  color: #FFFFFF !important;
+}
+
+.card.bg-primary h2,
+.card.bg-primary h4,
+.card.bg-primary h5,
+.card.bg-primary p {
+  color: #FFFFFF !important;
+}
+
+.card.bg-dark {
+  background-color: var(--sitely-slate-navy) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+}
+
+.card {
+  border-radius: 24px;
+  border: 1px solid rgba(37, 43, 58, 0.08);
+  box-shadow: 0 10px 30px rgba(16, 26, 51, 0.04);
+}
+
+/* Accordion */
+.accordion-item {
+  border-color: rgba(37, 43, 58, 0.12) !important;
+}
+
+.accordion-button:not(.collapsed) {
+  color: var(--sitely-coral) !important;
+}
+
+.accordion-button:not(.collapsed)::after {
+  background-color: var(--sitely-coral) !important;
+}
+
+/* Contact Form Input Fields */
+.form-control {
+  background-color: transparent !important;
+  color: var(--sitely-midnight-navy);
+  border-bottom: 2px solid rgba(37, 43, 58, 0.2) !important;
+  padding: 16px 4px;
+  font-size: 17px;
+  font-weight: 500;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-control:focus {
+  border-bottom-color: var(--sitely-coral) !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+/* Form Submission Notice */
+.form-feedback-alert {
+  display: none;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.form-feedback-alert.success {
+  background-color: rgba(240, 100, 73, 0.1);
+  border: 1px solid var(--sitely-coral);
+  color: var(--sitely-midnight-navy);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+.footer {
+  background-color: #0B1224 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-menu a {
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: all 0.2s ease;
+}
+
+.footer-menu a:hover {
+  color: var(--sitely-coral) !important;
+  transform: translateX(4px);
+}
+
+/* Scroll To Top Button */
+#scrollToTopBtn {
+  background-color: var(--sitely-coral) !important;
+  box-shadow: 0 8px 24px rgba(240, 100, 73, 0.35);
+  border: none;
+}
+
+#scrollToTopBtn iconify-icon {
+  color: #FFFFFF !important;
+}
+
+#scrollToTopBtn:hover {
+  background-color: var(--sitely-midnight-navy) !important;
+  transform: translateY(-3px);
+}
+
+/* Subtle Parallax / Motion Tweaks */
+.animate-spin {
+  animation: spin 8s linear infinite !important;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Hero Digital Studio Canvas
+   ========================================================================== */
+.banner-section {
+  background-color: var(--sitely-midnight-navy) !important;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-canvas-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-grid-mesh {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(247, 248, 252, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 248, 252, 0.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 80%);
+}
+
+.hero-gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.28;
+  animation: floatOrb 14s ease-in-out infinite alternate;
+}
+
+.hero-gradient-orb.orb-1 {
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, var(--sitely-coral) 0%, rgba(240, 100, 73, 0) 70%);
+  top: -10%;
+  right: 5%;
+}
+
+.hero-gradient-orb.orb-2 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, var(--sitely-soft-pink) 0%, rgba(244, 114, 182, 0) 70%);
+  bottom: 5%;
+  left: -8%;
+  animation-delay: -7s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 25px) scale(1.08); }
+  100% { transform: translate(25px, -20px) scale(0.95); }
+}
+
+.hero-floating-code {
+  position: absolute;
+  top: 24%;
+  right: 8%;
+  z-index: 1;
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .hero-floating-code {
+    display: block;
+  }
+}
+
+.hero-code-card {
+  background: rgba(27, 39, 66, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(247, 248, 252, 0.12);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 24px 60px rgba(11, 18, 36, 0.55);
+  min-width: 380px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-code-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(240, 100, 73, 0.4);
+}
+
+.hero-code-card .code-dot-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-code-card .code-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.hero-code-card .dot-coral { background-color: var(--sitely-coral); }
+.hero-code-card .dot-yellow { background-color: #FFB74D; }
+.hero-code-card .dot-green { background-color: #4CAF50; }
+
+.hero-code-card .code-title {
+  font-family: 'SF Mono', Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: rgba(247, 248, 252, 0.55);
+  margin-left: 8px;
+}
+
+.hero-code-card .code-body {
+  font-family: 'SF Mono', Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #E2E8F0;
+}
+
+.hero-code-card .syntax-keyword { color: var(--sitely-coral); font-weight: 600; }
+.hero-code-card .syntax-var { color: #93C5FD; }
+.hero-code-card .syntax-prop { color: var(--sitely-soft-pink); }
+.hero-code-card .syntax-string { color: #86EFAC; }
+
+/* ==========================================================================
+   Tools & Technology Marquee
+   ========================================================================== */
+.tools-marquee-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: 1.5rem 0;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.tools-track {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: marqueeTools 35s linear infinite;
+}
+
+.tools-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeTools {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-track {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--sitely-slate-navy);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.tool-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--sitely-coral);
+  background-color: var(--sitely-graphite);
+}
+
+.tool-chip img {
+  height: 28px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   Team Avatar & Carousel Cards
+   ========================================================================== */
+.team-member-card {
+  background-color: #FFFFFF;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.team-member-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.team-avatar-wrapper {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1.25rem auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Blog / Helpful Tips Cards & Strict Readability / Contrast Standards
+   ========================================================================== */
+.tip-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Light Card Variant */
+.tip-card.tip-card-light,
+.tip-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  color: #101A33;
+}
+
+.tip-card.tip-card-light:hover,
+.tip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.tip-card .tip-title {
+  color: #101A33 !important;
+}
+
+.tip-card .tip-desc {
+  color: #4A5568 !important;
+}
+
+.tip-card .tip-link {
+  color: #101A33 !important;
+}
+
+.tip-card .tip-link:hover {
+  color: var(--sitely-coral) !important;
+}
+
+/* Dark Card Variant (High Contrast Standards) */
+.tip-card.tip-card-dark {
+  background-color: #1B2742 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  color: #F7F8FC !important;
+}
+
+.tip-card.tip-card-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(240, 100, 73, 0.6) !important;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35) !important;
+}
+
+.tip-card.tip-card-dark .tip-badge {
+  background: rgba(240, 100, 73, 0.22) !important;
+  color: #FF8A73 !important;
+  border: 1px solid rgba(240, 100, 73, 0.45) !important;
+}
+
+.tip-card.tip-card-dark .tip-title {
+  color: #FFFFFF !important;
+}
+
+.tip-card.tip-card-dark .tip-desc {
+  color: rgba(247, 248, 252, 0.85) !important;
+}
+
+.tip-card.tip-card-dark .tip-link {
+  color: #F7F8FC !important;
+}
+
+.tip-card.tip-card-dark .tip-link:hover {
+  color: #FF7D66 !important;
+}
+
+.tip-img-container {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tip-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.tip-card:hover .tip-img-container img {
+  transform: scale(1.04);
+}
+
+.tip-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Concept Disclaimer Tag */
+.concept-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 9999px;
+  background-color: rgba(240, 100, 73, 0.12);
+  color: var(--sitely-coral);
+  border: 1px solid rgba(240, 100, 73, 0.3);
+}
+
+/* ==========================================================================
+   Portfolio Logo Card Display
+   ========================================================================== */
+.portfolio-logo-card {
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-logo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.09);
+  border-color: rgba(240, 100, 73, 0.4);
+}
+
+.portfolio-logo-frame {
+  width: 100%;
+  height: 240px;
+  background: #141E33;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-logo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.portfolio-logo-card:hover .portfolio-logo-frame img {
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   Why Sitely Bento Grid
+   ========================================================================== */
+.why-sitely-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.why-bento-card {
+  border-radius: 1.25rem;
+  padding: 2.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.why-bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.why-bento-dark {
+  background-color: #101A33 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.why-bento-slate {
+  background-color: #16223D !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.why-bento-card h3 {
+  color: #FFFFFF !important;
+}
+
+.why-bento-card p {
+  color: rgba(247, 248, 252, 0.9) !important;
+}
+
+.why-bento-card .text-muted {
+  color: rgba(247, 248, 252, 0.85) !important;
+}
+
+.why-bento-card p.text-dark {
+  color: rgba(247, 248, 252, 0.85) !important;
+}
+
+.why-bento-card .badge.bg-white,
+.why-bento-card .badge.bg-white.text-dark {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  font-weight: 700 !important;
+}
+
+.why-bento-coral {
+  background: linear-gradient(135deg, #F06449 0%, #D84D32 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.why-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   Hero Background Video & Inner Banner Sizing
+   ========================================================================== */
+.hero-video-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-video-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(16, 26, 51, 0.35) 0%, rgba(10, 16, 32, 0.82) 100%);
+}
+
+.banner-section .container,
+.banner-inner-section .container {
+  position: relative;
+  z-index: 4 !important;
+}
+
+.banner-inner-section {
+  min-height: 580px !important;
+  padding-top: 170px !important;
+  padding-bottom: 90px !important;
+  position: relative;
+}
+
+/* Service Category Cards (Vector Icon Based) */
+.service-category-card {
+  background: linear-gradient(145deg, #1A2744 0%, #0F172A 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2.75rem 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 380px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-category-card:hover {
+  border-color: rgba(240, 100, 73, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.service-category-icon-wrap {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(240, 100, 73, 0.15);
+  border: 2px solid rgba(240, 100, 73, 0.35);
+  margin-bottom: 1.5rem;
+}
+
+.service-category-icon-wrap iconify-icon {
+  font-size: 46px;
+  color: var(--sitely-coral);
+}
+
+/* Projects Carousel Quick Controls */
+.project-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-carousel-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.project-carousel-btn:hover {
+  background: var(--sitely-coral);
+  color: #FFFFFF !important;
+  border-color: var(--sitely-coral);
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   Portfolio Client Reviews
+   ========================================================================== */
+.project-client-review {
+  background: #F8FAFC;
+  border-radius: 0.85rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid #E2E8F0;
+  margin-top: 1rem;
+}
+
+.project-client-review .star-rating {
+  color: #F59E0B;
+  display: inline-flex;
+  gap: 2px;
+}
+
+.project-client-review .review-text {
+  color: #1E293B !important;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  font-style: italic;
+  margin-top: 0.4rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   About Page: Approach Timeline & Core Focus Cards
+   ========================================================================== */
+.approach-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+  position: relative;
+}
+
+@media (max-width: 991px) {
+  .approach-timeline {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.approach-step-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 1rem;
+  padding: 1.75rem 1.5rem;
+  position: relative;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  height: 100%;
+}
+
+.approach-step-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sitely-coral);
+}
+
+.approach-step-num {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--sitely-coral);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.core-focus-card {
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 2.25rem 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.core-focus-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.core-focus-visual {
+  background: #F8FAFC;
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #E2E8F0;
+}
+
+/* ==========================================================================
+   Floating Action Stack (WhatsApp + Scroll to Top)
+   ========================================================================== */
+.floating-actions-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.floating-whatsapp-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  text-decoration: none;
+  border: 2px solid #FFFFFF;
+}
+
+.floating-whatsapp-btn:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
+  color: #FFFFFF !important;
+}
+
+.floating-whatsapp-btn iconify-icon {
+  font-size: 30px;
+}
+
+.floating-actions-container #scrollToTopBtn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--sitely-coral);
+  color: #FFFFFF;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.2s ease;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+  padding: 0;
+}
+
+.floating-actions-container #scrollToTopBtn:hover {
+  transform: translateY(-2px);
+  background-color: #D94F35;
+}
+
+/* Top Bar Active Nav Indicator */
+.header-link.active {
+  color: var(--sitely-coral) !important;
+}
+
+.header-link.active img {
+  filter: brightness(0) saturate(100%) invert(48%) sepia(85%) saturate(1915%) hue-rotate(334deg) brightness(97%) contrast(92%);
+}
+
+/* Contrast Overrides for Light Cards and Badges */
+.bg-light,
+.bg-light-subtle {
+  background-color: #F8FAFC !important;
+}
+
+.text-dark {
+  color: #0F172A !important;
+}
+
+.badge.bg-light {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+  font-weight: 600;
+}
+
+.badge.bg-success,
+.badge-success {
+  background-color: #10B981 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #059669 !important;
+  font-weight: 600;
+}
+
+.badge.bg-primary,
+.badge-primary {
+  background-color: var(--sitely-coral) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Modern Artistic 5-Services Grid Styles
+   ========================================================================== */
+.service-art-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(26, 40, 71, 0.95) 0%, rgba(16, 26, 51, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.service-art-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(240, 100, 73, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.service-art-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(240, 100, 73, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.service-icon-bubble {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(240, 100, 73, 0.15);
+  border: 1px solid rgba(240, 100, 73, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sitely-coral);
+  font-size: 1.75rem;
+  transition: all 0.3s ease;
+}
+
+.service-icon-bubble svg {
+  stroke: var(--sitely-coral);
+  transition: stroke 0.3s ease;
+}
+
+.service-art-card:hover .service-icon-bubble {
+  background: var(--sitely-coral);
+  color: #FFFFFF;
+  border-color: var(--sitely-coral);
+  box-shadow: 0 0 20px rgba(240, 100, 73, 0.4);
+}
+
+.service-art-card:hover .service-icon-bubble svg {
+  stroke: #FFFFFF;
+}
+
+.service-num-badge {
+  font-family: var(--font-heading, inherit);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 50rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.service-deliverable-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.service-deliverable-chip iconify-icon {
+  margin-right: 0.35rem;
+  color: var(--sitely-coral);
+}
+
+.service-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.service-card-action:hover {
+  color: var(--sitely-coral);
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Modern Why Sitely Grid Styles (Zero Contrast Issues)
+   ========================================================================== */
+.why-modern-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 1.25rem;
+  padding: 2.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 16px rgba(16, 26, 51, 0.04);
+}
+
+.why-modern-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--sitely-coral);
+  box-shadow: 0 16px 32px rgba(16, 26, 51, 0.09);
+}
+
+.why-modern-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(240, 100, 73, 0.1);
+  color: var(--sitely-coral);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.why-modern-icon svg {
+  stroke: var(--sitely-coral);
+}
+
+.why-modern-num {
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: #64748B;
+  background: #F1F5F9;
+  border-radius: 50rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #E2E8F0;
+}
+
+.why-modern-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+}
+
+/* ==========================================================================
+   Modern Technologies Stack Cards
+   ========================================================================== */
+.tech-stack-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  height: 100%;
+  box-shadow: 0 4px 16px rgba(16, 26, 51, 0.04);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-stack-card:hover {
+  transform: translateY(-4px);
+  border-color: #CBD5E1;
+  box-shadow: 0 12px 28px rgba(16, 26, 51, 0.08);
+}
+
+.tech-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 50rem;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1E293B;
+  transition: all 0.2s ease;
+}
+
+.tech-badge-pill:hover {
+  background: #FFFFFF;
+  border-color: var(--sitely-coral);
+  color: var(--sitely-coral);
+}
+
+
+
+
+html, body, #root, .page-wrapper {
+  overflow-x: hidden;
+  width: 100%;
+}

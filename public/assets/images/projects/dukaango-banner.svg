@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="dg-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07221B"/>
+      <stop offset="55%" stop-color="#0F352B"/>
+      <stop offset="100%" stop-color="#101A33"/>
+    </linearGradient>
+    <linearGradient id="dg-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#dg-bg)"/>
+  <circle cx="670" cy="100" r="150" fill="#10B981" fill-opacity="0.1"/>
+  <circle cx="130" cy="410" r="150" fill="#F59E0B" fill-opacity="0.08"/>
+  <g transform="translate(400, 210)">
+    <rect x="-46" y="-70" width="92" height="140" rx="18" fill="#101A33" stroke="url(#dg-accent)" stroke-width="2.5"/>
+    <rect x="-18" y="-58" width="36" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.3"/>
+    <path d="M-20,-18 L20,-18 L15,16 L-15,16 Z" fill="none" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-10,-18 C-10,-28 10,-28 10,-18" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="42" r="6" fill="#10B981"/>
+  </g>
+  <text x="400" y="346" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">DukaanGo</text>
+  <text x="400" y="382" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="15" font-weight="600" fill="#6EE7B7" letter-spacing="3">PAKISTANI GROCERY MOBILE APP</text>
+</svg>
