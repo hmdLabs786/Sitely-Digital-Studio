@@ -58,3 +58,5 @@ Thumbs.db
 # Media & local scratch files
 /video.mp4
 scratch/
+
+_legacy_static/
