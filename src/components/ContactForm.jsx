@@ -14,27 +14,63 @@ export default function ContactForm({ darkTheme = false }) {
   const [contact, setContact] = useState('');
   const [service, setService] = useState(OFFICIAL_SERVICES[0]);
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submittedInfo, setSubmittedInfo] = useState(null);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim() || !contact.trim() || !message.trim()) {
       setError('Please fill in your name, email or WhatsApp number, and project details.');
       return;
     }
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setError(
+        'Form configuration is incomplete. Please contact us directly on WhatsApp (+92 309 2792622) or email sitelydigitalstudio@gmail.com.'
+      );
+      return;
+    }
+
     setError('');
     setSubmitting(true);
 
-    setTimeout(() => {
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: 'New Quote Request from Sitely Digital Studio',
+          from_name: 'Sitely Digital Studio Website',
+          name: name.trim(),
+          contact: contact.trim(),
+          service,
+          message: message.trim(),
+          botcheck,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setSubmittedInfo({ name: name.trim(), contact: contact.trim(), service });
+        setName('');
+        setContact('');
+        setService(OFFICIAL_SERVICES[0]);
+        setMessage('');
+      } else {
+        setError(result.message || 'Unable to send inquiry right now. Please try again.');
+      }
+    } catch {
+      setError('Network error while sending inquiry. Please try again or message us on WhatsApp.');
+    } finally {
       setSubmitting(false);
-      setSubmittedInfo({ name: name.trim(), contact: contact.trim(), service });
-      setName('');
-      setContact('');
-      setService(OFFICIAL_SERVICES[0]);
-      setMessage('');
-    }, 600);
+    }
   };
 
   const inputClass = `form-control py-3 px-3 rounded-3 ${
@@ -43,6 +79,16 @@ export default function ContactForm({ darkTheme = false }) {
 
   return (
     <form className="d-flex flex-column gap-3" onSubmit={handleSubmit}>
+      <input
+        type="checkbox"
+        name="botcheck"
+        className="d-none"
+        style={{ display: 'none' }}
+        checked={botcheck}
+        onChange={(e) => setBotcheck(e.target.checked)}
+        tabIndex={-1}
+        autoComplete="off"
+      />
       <div>
         <label htmlFor="contact-name" className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
           Your Name
