@@ -38,22 +38,28 @@ export default function ContactForm({ darkTheme = false }) {
     setSubmitting(true);
 
     try {
+      const trimmedContact = contact.trim();
+      const payload = {
+        access_key: accessKey,
+        subject: 'New Quote Request - Sitely Digital Studio',
+        from_name: 'Sitely Digital Studio Website',
+        name: name.trim(),
+        contact: trimmedContact,
+        service,
+        message: message.trim(),
+        botcheck: botcheck ? '1' : '',
+      };
+      if (trimmedContact.includes('@')) {
+        payload.replyto = trimmedContact;
+      }
+
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: 'New Quote Request from Sitely Digital Studio',
-          from_name: 'Sitely Digital Studio Website',
-          name: name.trim(),
-          contact: contact.trim(),
-          service,
-          message: message.trim(),
-          botcheck,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const result = await response.json();
@@ -169,14 +175,20 @@ export default function ContactForm({ darkTheme = false }) {
       </div>
 
       {submittedInfo && (
-        <div className="mt-2 p-3 rounded-3 border bg-light text-dark">
+        <div
+          className="mt-2 p-3 rounded-3"
+          style={{
+            backgroundColor: '#101A33',
+            border: '1px solid rgba(255, 255, 255, 0.14)',
+          }}
+        >
           <div className="d-flex align-items-start gap-2">
             <CheckCircle2 size={20} color="#F06449" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <div className="small">
-              <strong className="d-block mb-1">Inquiry Received!</strong>
+            <div className="small" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>
+              <strong className="d-block mb-1 text-white">Inquiry Received!</strong>
               Thank you, {submittedInfo.name}. We have noted your interest in{' '}
-              <strong>{submittedInfo.service}</strong> and will reach out via{' '}
-              <strong>{submittedInfo.contact}</strong>.
+              <strong className="text-white">{submittedInfo.service}</strong> and will reach out via{' '}
+              <strong className="text-white">{submittedInfo.contact}</strong>.
             </div>
           </div>
         </div>
