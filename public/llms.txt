@@ -1,0 +1,23 @@
+# Sitely Digital Studio
+
+> A Karachi-based digital studio building modern websites, online stores, mobile apps, social media systems, and brand identities for growing businesses.
+
+- [Home](https://sitely-digital-studio.vercel.app/)
+- [About Us](https://sitely-digital-studio.vercel.app/about)
+- [Portfolio Projects](https://sitely-digital-studio.vercel.app/projects)
+- [Contact Us](https://sitely-digital-studio.vercel.app/contact)
+
+## Core Services
+
+- [Website Design & Development](https://sitely-digital-studio.vercel.app/services/website-design-development)
+- [E-commerce Website Development](https://sitely-digital-studio.vercel.app/services/ecommerce-website-development)
+- [Mobile App Development](https://sitely-digital-studio.vercel.app/services/mobile-application-development)
+- [Social Media Management](https://sitely-digital-studio.vercel.app/services/social-media-management)
+- [Graphic Design & Branding](https://sitely-digital-studio.vercel.app/services/graphic-design-branding)
+
+## Contact
+
+- Location: Karachi, Pakistan
+- Email: sitelydigitalstudio@gmail.com
+- WhatsApp & Phone: +92 309 2792622
+- Facebook: https://www.facebook.com/sitelypk

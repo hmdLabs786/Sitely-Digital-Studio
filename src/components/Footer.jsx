@@ -65,6 +65,7 @@ export default function Footer() {
               <img
                 src="/assets/images/logos/logo-white.svg"
                 alt="Sitely Digital Studio"
+                width="140"
                 height="34"
               />
             </Link>
@@ -131,7 +132,7 @@ export default function Footer() {
 
           {/* Col 4: Direct Studio Contact */}
           <div className="col-12 col-md-6 col-lg-3">
-            <h6 className="text-white fw-bold mb-3">Contact Info</h6>
+            <h2 className="h6 text-white fw-bold mb-3">Contact Info</h2>
             <ul className="list-unstyled d-flex flex-column gap-3 mb-0" style={{ fontSize: '0.9375rem' }}>
               <li className="d-flex align-items-start gap-2">
                 <MapPin size={18} color="#F06449" style={{ flexShrink: 0, marginTop: '3px' }} />

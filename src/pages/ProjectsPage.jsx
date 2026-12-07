@@ -98,6 +98,7 @@ export default function ProjectsPage() {
                       )}
                       <Link
                         to={`/projects/${project.slug}`}
+                        aria-label={`View ${project.title} project details`}
                         className="sitely-btn-outline py-2 px-3"
                         style={{ fontSize: '0.875rem' }}
                       >

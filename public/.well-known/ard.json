@@ -1,0 +1,14 @@
+{
+  "name": "Sitely Digital Studio",
+  "description": "A Karachi-based digital studio building websites, online stores, mobile apps, social media systems, and brand identities.",
+  "url": "https://sitely-digital-studio.vercel.app/",
+  "contact": {
+    "email": "sitelydigitalstudio@gmail.com",
+    "telephone": "+92-309-2792622",
+    "location": "Karachi, Pakistan"
+  },
+  "resources": {
+    "llms": "https://sitely-digital-studio.vercel.app/llms.txt",
+    "sitemap": "https://sitely-digital-studio.vercel.app/sitemap.xml"
+  }
+}

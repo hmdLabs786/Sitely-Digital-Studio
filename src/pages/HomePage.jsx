@@ -265,6 +265,8 @@ export default function HomePage() {
                 />
                 <motion.img
                   src="/assets/images/hero-team.webp"
+                  srcSet="/assets/images/hero-team-mobile.webp 640w, /assets/images/hero-team.webp 1100w"
+                  sizes="(max-width: 768px) 380px, 680px"
                   alt="Sitely Digital Studio team collaborating on digital products"
                   width="1100"
                   height="821"
@@ -565,6 +567,7 @@ export default function HomePage() {
                       )}
                       <Link
                         to={`/projects/${project.slug}`}
+                        aria-label={`View ${project.title} project details`}
                         className="sitely-btn-outline py-2 px-3"
                         style={{ fontSize: '0.875rem' }}
                       >
