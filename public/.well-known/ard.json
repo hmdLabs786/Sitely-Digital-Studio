@@ -2,14 +2,14 @@
   "version": "1.0",
   "name": "Sitely Digital Studio",
   "description": "Digital studio based in Karachi, Pakistan offering website design and development, e-commerce websites, mobile apps, social media management, and graphic design.",
-  "url": "https://sitely-digital-studio.vercel.app/",
+  "url": "https://sitelydigitalstudio.com/",
   "entries": [
     {
-      "identifier": "sitely-home",
-      "displayName": "Sitely Digital Studio Home",
-      "url": "https://sitely-digital-studio.vercel.app/",
-      "type": "text/html",
-      "description": "Overview of Sitely Digital Studio services, portfolio prototypes, and consultation contact.",
+      "identifier": "urn:air:sitely-digital-studio:catalog:llms",
+      "displayName": "Sitely Digital Studio Agent Catalog",
+      "url": "https://sitelydigitalstudio.com/llms.txt",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "description": "Complete Markdown index of Sitely Digital Studio services, portfolio prototypes, and consultation contact.",
       "representativeQueries": [
         "Sitely Digital Studio Karachi",
         "digital agency in Karachi",
@@ -17,92 +17,27 @@
       ]
     },
     {
-      "identifier": "sitely-about",
-      "displayName": "About Sitely Digital Studio",
-      "url": "https://sitely-digital-studio.vercel.app/about",
-      "type": "text/html",
-      "description": "Our studio approach, five core services, delivery process, and client principles.",
+      "identifier": "urn:air:sitely-digital-studio:catalog:services",
+      "displayName": "Sitely Digital Studio Core Services",
+      "url": "https://sitelydigitalstudio.com/llms.txt",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "description": "Website design and development, e-commerce websites, mobile apps, social media management, and graphic design.",
       "representativeQueries": [
-        "about Sitely Digital Studio",
-        "how Sitely Digital Studio works"
+        "website design and development Karachi",
+        "e-commerce website development Pakistan",
+        "mobile app development Karachi"
       ]
     },
     {
-      "identifier": "sitely-projects",
-      "displayName": "Portfolio and Prototypes",
-      "url": "https://sitely-digital-studio.vercel.app/projects",
-      "type": "text/html",
+      "identifier": "urn:air:sitely-digital-studio:catalog:portfolio",
+      "displayName": "Sitely Digital Studio Portfolio and Prototypes",
+      "url": "https://sitelydigitalstudio.com/llms.txt",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "description": "Interactive web demos and mobile app prototypes including HotBites, BeautyBliss, Tallyo, and DukaanGo.",
       "representativeQueries": [
         "Sitely Digital Studio portfolio",
         "restaurant website and POS demos",
         "Pakistani grocery app prototype"
-      ]
-    },
-    {
-      "identifier": "service-website-design",
-      "displayName": "Website Design and Development",
-      "url": "https://sitely-digital-studio.vercel.app/services/website-design-development",
-      "type": "text/html",
-      "description": "Custom, mobile-responsive websites engineered for credibility and customer inquiries.",
-      "representativeQueries": [
-        "website design and development Karachi",
-        "business website development Pakistan"
-      ]
-    },
-    {
-      "identifier": "service-ecommerce",
-      "displayName": "E-commerce Website Development",
-      "url": "https://sitely-digital-studio.vercel.app/services/ecommerce-website-development",
-      "type": "text/html",
-      "description": "Online storefronts and WhatsApp-integrated ordering systems.",
-      "representativeQueries": [
-        "e-commerce website development Pakistan",
-        "WhatsApp ordering website for restaurants"
-      ]
-    },
-    {
-      "identifier": "service-mobile-app",
-      "displayName": "Mobile App Development",
-      "url": "https://sitely-digital-studio.vercel.app/services/mobile-application-development",
-      "type": "text/html",
-      "description": "Android and iOS mobile applications built for smooth customer ordering and retention.",
-      "representativeQueries": [
-        "mobile app development Karachi",
-        "Android and iOS app developers Pakistan"
-      ]
-    },
-    {
-      "identifier": "service-social-media",
-      "displayName": "Social Media Management",
-      "url": "https://sitely-digital-studio.vercel.app/services/social-media-management",
-      "type": "text/html",
-      "description": "Consistent content calendars, visual posts, and page management.",
-      "representativeQueries": [
-        "social media management agency Karachi",
-        "Instagram and Facebook page management Pakistan"
-      ]
-    },
-    {
-      "identifier": "service-graphic-design",
-      "displayName": "Graphic Design and Branding",
-      "url": "https://sitely-digital-studio.vercel.app/services/graphic-design-branding",
-      "type": "text/html",
-      "description": "Logos, brand guidelines, packaging, and marketing visuals.",
-      "representativeQueries": [
-        "logo and brand identity design Karachi",
-        "graphic design studio Pakistan"
-      ]
-    },
-    {
-      "identifier": "sitely-contact",
-      "displayName": "Contact and Project Inquiry",
-      "url": "https://sitely-digital-studio.vercel.app/contact",
-      "type": "text/html",
-      "description": "Direct WhatsApp, phone, email, and project quote form for Sitely Digital Studio.",
-      "representativeQueries": [
-        "contact Sitely Digital Studio",
-        "get a website quote in Karachi"
       ]
     }
   ]

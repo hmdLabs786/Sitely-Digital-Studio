@@ -2,18 +2,18 @@
 
 > A Karachi-based digital studio building modern websites, online stores, mobile apps, social media systems, and brand identities for growing businesses.
 
-- [Home](https://sitely-digital-studio.vercel.app/)
-- [About Us](https://sitely-digital-studio.vercel.app/about)
-- [Portfolio Projects](https://sitely-digital-studio.vercel.app/projects)
-- [Contact Us](https://sitely-digital-studio.vercel.app/contact)
+- [Home](https://sitelydigitalstudio.com/)
+- [About Us](https://sitelydigitalstudio.com/about)
+- [Portfolio Projects](https://sitelydigitalstudio.com/projects)
+- [Contact Us](https://sitelydigitalstudio.com/contact)
 
 ## Core Services
 
-- [Website Design & Development](https://sitely-digital-studio.vercel.app/services/website-design-development)
-- [E-commerce Website Development](https://sitely-digital-studio.vercel.app/services/ecommerce-website-development)
-- [Mobile App Development](https://sitely-digital-studio.vercel.app/services/mobile-application-development)
-- [Social Media Management](https://sitely-digital-studio.vercel.app/services/social-media-management)
-- [Graphic Design & Branding](https://sitely-digital-studio.vercel.app/services/graphic-design-branding)
+- [Website Design & Development](https://sitelydigitalstudio.com/services/website-design-development)
+- [E-commerce Website Development](https://sitelydigitalstudio.com/services/ecommerce-website-development)
+- [Mobile App Development](https://sitelydigitalstudio.com/services/mobile-application-development)
+- [Social Media Management](https://sitelydigitalstudio.com/services/social-media-management)
+- [Graphic Design & Branding](https://sitelydigitalstudio.com/services/graphic-design-branding)
 
 ## Contact
 
