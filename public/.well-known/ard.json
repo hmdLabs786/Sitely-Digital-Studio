@@ -1,14 +1,71 @@
 {
+  "version": "1.0",
   "name": "Sitely Digital Studio",
-  "description": "A Karachi-based digital studio building websites, online stores, mobile apps, social media systems, and brand identities.",
+  "description": "Digital studio based in Karachi, Pakistan offering website design and development, e-commerce websites, mobile apps, social media management, and graphic design.",
   "url": "https://sitely-digital-studio.vercel.app/",
-  "contact": {
-    "email": "sitelydigitalstudio@gmail.com",
-    "telephone": "+92-309-2792622",
-    "location": "Karachi, Pakistan"
-  },
-  "resources": {
-    "llms": "https://sitely-digital-studio.vercel.app/llms.txt",
-    "sitemap": "https://sitely-digital-studio.vercel.app/sitemap.xml"
-  }
+  "entries": [
+    {
+      "id": "home",
+      "name": "Home",
+      "url": "https://sitely-digital-studio.vercel.app/",
+      "type": "webpage",
+      "description": "Overview of Sitely Digital Studio services, portfolio prototypes, and consultation contact."
+    },
+    {
+      "id": "about",
+      "name": "About Sitely Digital Studio",
+      "url": "https://sitely-digital-studio.vercel.app/about",
+      "type": "webpage",
+      "description": "Our studio approach, five core services, delivery process, and client principles."
+    },
+    {
+      "id": "projects",
+      "name": "Portfolio and Prototypes",
+      "url": "https://sitely-digital-studio.vercel.app/projects",
+      "type": "webpage",
+      "description": "Interactive web demos and mobile app prototypes including HotBites, BeautyBliss, Tallyo, and DukaanGo."
+    },
+    {
+      "id": "service-web",
+      "name": "Website Design and Development",
+      "url": "https://sitely-digital-studio.vercel.app/services/website-design-development",
+      "type": "service",
+      "description": "Custom, mobile-responsive websites engineered for credibility and customer inquiries."
+    },
+    {
+      "id": "service-ecommerce",
+      "name": "E-commerce Website Development",
+      "url": "https://sitely-digital-studio.vercel.app/services/ecommerce-website-development",
+      "type": "service",
+      "description": "Online storefronts and WhatsApp-integrated ordering systems."
+    },
+    {
+      "id": "service-mobile",
+      "name": "Mobile App Development",
+      "url": "https://sitely-digital-studio.vercel.app/services/mobile-application-development",
+      "type": "service",
+      "description": "Android and iOS mobile applications built for smooth customer ordering and retention."
+    },
+    {
+      "id": "service-social",
+      "name": "Social Media Management",
+      "url": "https://sitely-digital-studio.vercel.app/services/social-media-management",
+      "type": "service",
+      "description": "Consistent content calendars, visual posts, and page management."
+    },
+    {
+      "id": "service-branding",
+      "name": "Graphic Design and Branding",
+      "url": "https://sitely-digital-studio.vercel.app/services/graphic-design-branding",
+      "type": "service",
+      "description": "Logos, brand guidelines, packaging, and marketing visuals."
+    },
+    {
+      "id": "contact",
+      "name": "Contact and Project Inquiry",
+      "url": "https://sitely-digital-studio.vercel.app/contact",
+      "type": "webpage",
+      "description": "Direct WhatsApp, phone, email, and project quote form for Sitely Digital Studio."
+    }
+  ]
 }
