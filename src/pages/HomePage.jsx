@@ -149,6 +149,9 @@ export default function HomePage() {
           loop
           muted
           playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
           className="sitely-hero-bg-video"
           style={{ y: videoY }}
         />
@@ -261,8 +264,10 @@ export default function HomePage() {
                   }}
                 />
                 <motion.img
-                  src="/assets/images/hero-team.png"
+                  src="/assets/images/hero-team.webp"
                   alt="Sitely Digital Studio team collaborating on digital products"
+                  width="1100"
+                  height="821"
                   animate={{ y: [-6, 6, -6] }}
                   transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                   className="sitely-hero-team-img"
@@ -505,8 +510,15 @@ export default function HomePage() {
                       <Link
                         to={`/projects/${project.slug}`}
                         className="sitely-editorial-frame d-block mb-3 text-decoration-none"
+                        style={{ backgroundColor: project.bannerBg }}
                       >
-                        <img src={project.banner} alt={project.title} />
+                        <img
+                          src={project.banner}
+                          alt={project.title}
+                          width="960"
+                          height="540"
+                          loading="lazy"
+                        />
                         <span className="sitely-editorial-badge">{project.typeBadge}</span>
                       </Link>
                     </ImageReveal>
@@ -534,6 +546,7 @@ export default function HomePage() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`View ${project.title} live demo`}
                           className="sitely-btn-primary py-2 px-3"
                           style={{ fontSize: '0.875rem' }}
                         >

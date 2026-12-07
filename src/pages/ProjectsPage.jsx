@@ -26,8 +26,15 @@ export default function ProjectsPage() {
                       <Link
                         to={`/projects/${project.slug}`}
                         className="sitely-editorial-frame d-block mb-3 text-decoration-none"
+                        style={{ backgroundColor: project.bannerBg }}
                       >
-                        <img src={project.banner} alt={project.title} />
+                        <img
+                          src={project.banner}
+                          alt={project.title}
+                          width="960"
+                          height="540"
+                          loading="lazy"
+                        />
                         <span className="sitely-editorial-badge">{project.typeBadge}</span>
                       </Link>
                     </ImageReveal>
@@ -72,6 +79,7 @@ export default function ProjectsPage() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`View ${project.title} live demo`}
                           className="sitely-btn-primary py-2 px-3"
                           style={{ fontSize: '0.875rem' }}
                         >

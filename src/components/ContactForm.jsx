@@ -44,10 +44,11 @@ export default function ContactForm({ darkTheme = false }) {
   return (
     <form className="d-flex flex-column gap-3" onSubmit={handleSubmit}>
       <div>
-        <label className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
+        <label htmlFor="contact-name" className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
           Your Name
         </label>
         <input
+          id="contact-name"
           type="text"
           className={inputClass}
           placeholder="e.g. Ahmed Raza"
@@ -57,10 +58,11 @@ export default function ContactForm({ darkTheme = false }) {
       </div>
 
       <div>
-        <label className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
+        <label htmlFor="contact-info" className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
           Email or WhatsApp Number
         </label>
         <input
+          id="contact-info"
           type="text"
           className={inputClass}
           placeholder="e.g. name@company.com or +92 300 1234567"
@@ -70,10 +72,11 @@ export default function ContactForm({ darkTheme = false }) {
       </div>
 
       <div>
-        <label className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
+        <label htmlFor="contact-service" className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
           Service Needed
         </label>
         <select
+          id="contact-service"
           className={`form-select py-3 px-3 rounded-3 ${
             darkTheme ? 'bg-dark text-white border-secondary' : 'bg-white text-dark border'
           }`}
@@ -89,10 +92,11 @@ export default function ContactForm({ darkTheme = false }) {
       </div>
 
       <div>
-        <label className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
+        <label htmlFor="contact-message" className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
           Project Details
         </label>
         <textarea
+          id="contact-message"
           className={inputClass}
           placeholder="Tell us about your business goals, timeline, and what you need built..."
           rows="4"

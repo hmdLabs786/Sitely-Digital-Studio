@@ -99,7 +99,7 @@ export default function Footer() {
 
           {/* Col 2: Quick Links */}
           <div className="col-6 col-md-6 col-lg-2">
-            <h6 className="text-white fw-bold mb-3">Quick Links</h6>
+            <h2 className="h6 text-white fw-bold mb-3">Quick Links</h2>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
               {QUICK_LINKS.map((item) => (
                 <li key={item.path}>
@@ -117,7 +117,7 @@ export default function Footer() {
 
           {/* Col 3: Our 5 Official Services */}
           <div className="col-6 col-md-6 col-lg-3">
-            <h6 className="text-white fw-bold mb-3">Our Services</h6>
+            <h2 className="h6 text-white fw-bold mb-3">Our Services</h2>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
               {OFFICIAL_SERVICES.map((service) => (
                 <li key={service.path}>

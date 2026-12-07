@@ -42,12 +42,17 @@ export default function ProjectDetailPage() {
           <div className="row g-4 g-lg-5">
             <div className="col-12 col-lg-8">
               <SlideIn direction="left">
-                <ImageReveal className="sitely-card p-3 p-md-4 mb-4">
+                <ImageReveal
+                  className="sitely-card p-3 p-md-4 mb-4"
+                  style={{ backgroundColor: project.bannerBg }}
+                >
                   <img
                     src={project.banner}
                     alt={project.title}
+                    width="960"
+                    height="540"
                     className="w-100 rounded-3 d-block"
-                    style={{ maxHeight: '420px', objectFit: 'cover' }}
+                    style={{ aspectRatio: '16 / 9', objectFit: 'contain' }}
                   />
                 </ImageReveal>
 

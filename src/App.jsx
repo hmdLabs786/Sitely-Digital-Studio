@@ -16,19 +16,21 @@ export default function App() {
   return (
     <BrowserRouter>
       <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/services/website-design-development" element={<WebsiteDesignPage />} />
-          <Route path="/services/ecommerce-website-development" element={<EcommercePage />} />
-          <Route path="/services/mobile-application-development" element={<MobileAppPage />} />
-          <Route path="/services/social-media-management" element={<SocialMediaPage />} />
-          <Route path="/services/graphic-design-branding" element={<GraphicDesignPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <main id="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/services/website-design-development" element={<WebsiteDesignPage />} />
+            <Route path="/services/ecommerce-website-development" element={<EcommercePage />} />
+            <Route path="/services/mobile-application-development" element={<MobileAppPage />} />
+            <Route path="/services/social-media-management" element={<SocialMediaPage />} />
+            <Route path="/services/graphic-design-branding" element={<GraphicDesignPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
       </Layout>
     </BrowserRouter>
   );

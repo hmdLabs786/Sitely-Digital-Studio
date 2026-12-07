@@ -6,7 +6,8 @@ export const PROJECTS = [
     category: 'Web & Ordering System',
     typeBadge: 'Live Web Demo',
     platform: 'Web Application',
-    banner: '/assets/images/projects/hotbites-banner.svg',
+    banner: '/assets/images/projects/hotbites-logo.webp',
+    bannerBg: '#120707',
     summary:
       'A restaurant website demonstration featuring menu browsing, product customisation, cart management, and direct WhatsApp-based ordering.',
     description:
@@ -31,7 +32,8 @@ export const PROJECTS = [
     category: 'Booking Platform & Studio Dashboard',
     typeBadge: 'Live Web Prototype',
     platform: 'Web Application',
-    banner: '/assets/images/projects/beautybliss-banner.svg',
+    banner: '/assets/images/projects/beautybliss-logo.webp',
+    bannerBg: '#0D1B2A',
     summary:
       'An appointment booking web application and studio management dashboard featuring service browsing, specialist selection, appointment scheduling, booking lookup, and administrative management.',
     description:
@@ -56,7 +58,8 @@ export const PROJECTS = [
     category: 'POS & Restaurant Operations',
     typeBadge: 'Live System Prototype',
     platform: 'Web Application',
-    banner: '/assets/images/projects/tallyo-banner.svg',
+    banner: '/assets/images/projects/tallyo-logo.webp',
+    bannerBg: '#091826',
     summary:
       'A restaurant management prototype featuring POS, order management, kitchen workflows, inventory, recipes, staff management, reporting, and receipt printing.',
     description:
@@ -81,7 +84,8 @@ export const PROJECTS = [
     category: 'Mobile App Development',
     typeBadge: 'Android App Prototype',
     platform: 'Android Mobile App (Flutter)',
-    banner: '/assets/images/projects/dukaango-banner.svg',
+    banner: '/assets/images/projects/dukaango-logo.webp',
+    bannerBg: '#FFFFFF',
     summary:
       'An Android-first grocery shopping application built with Flutter featuring product browsing, categories, cart, promotions, COD checkout demonstration, order tracking simulation, wishlist, and account management.',
     description:

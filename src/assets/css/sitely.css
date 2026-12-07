@@ -2,8 +2,8 @@
   --sitely-navy: #101A33;
   --sitely-navy-deep: #0B1222;
   --sitely-navy-slate: #1B2742;
-  --sitely-coral: #F06449;
-  --sitely-coral-hover: #DF5238;
+  --sitely-coral: #C83E23;
+  --sitely-coral-hover: #B0331A;
   --sitely-cloud: #F7F8FC;
   --sitely-white: #FFFFFF;
   --sitely-text: #111827;
@@ -973,4 +973,15 @@ h3,
   .sitely-hero-team-img {
     width: 108%;
   }
+}
+
+/* Uncropped 16:9 Project Logo Frames */
+.sitely-editorial-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.sitely-editorial-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }

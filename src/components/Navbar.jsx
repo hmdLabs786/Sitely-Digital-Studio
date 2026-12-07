@@ -86,6 +86,7 @@ export default function Navbar() {
             <img
               src="/assets/images/logos/logo-white.svg"
               alt="Sitely Digital Studio"
+              width="180"
               height="46"
               className="d-block"
             />
