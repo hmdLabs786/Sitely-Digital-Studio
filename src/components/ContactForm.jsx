@@ -1,8 +1,18 @@
 import { useState } from 'react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+
+const OFFICIAL_SERVICES = [
+  'Website Design & Development',
+  'E-commerce Website Development',
+  'Mobile App Development',
+  'Social Media Management',
+  'Graphic Design & Branding',
+];
 
 export default function ContactForm({ darkTheme = false }) {
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [contact, setContact] = useState('');
+  const [service, setService] = useState(OFFICIAL_SERVICES[0]);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submittedInfo, setSubmittedInfo] = useState(null);
@@ -10,8 +20,8 @@ export default function ContactForm({ darkTheme = false }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setError('Please fill in your name, email address, and project details.');
+    if (!name.trim() || !contact.trim() || !message.trim()) {
+      setError('Please fill in your name, email or WhatsApp number, and project details.');
       return;
     }
     setError('');
@@ -19,85 +29,104 @@ export default function ContactForm({ darkTheme = false }) {
 
     setTimeout(() => {
       setSubmitting(false);
-      setSubmittedInfo({ name: name.trim(), email: email.trim() });
+      setSubmittedInfo({ name: name.trim(), contact: contact.trim(), service });
       setName('');
-      setEmail('');
+      setContact('');
+      setService(OFFICIAL_SERVICES[0]);
       setMessage('');
-    }, 800);
+    }, 600);
   };
 
+  const inputClass = `form-control py-3 px-3 rounded-3 ${
+    darkTheme ? 'bg-dark text-white border-secondary' : 'bg-white text-dark border'
+  }`;
+
   return (
-    <form className="sitely-contact-form d-flex flex-column gap-7" onSubmit={handleSubmit}>
+    <form className="d-flex flex-column gap-3" onSubmit={handleSubmit}>
       <div>
+        <label className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
+          Your Name
+        </label>
         <input
           type="text"
-          className={`form-control border-bottom ${darkTheme ? 'border-white text-white' : 'border-dark'}`}
-          placeholder="Name"
+          className={inputClass}
+          placeholder="e.g. Ahmed Raza"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
       </div>
+
       <div>
+        <label className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
+          Email or WhatsApp Number
+        </label>
         <input
-          type="email"
-          className={`form-control border-bottom ${darkTheme ? 'border-white text-white' : 'border-dark'}`}
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          type="text"
+          className={inputClass}
+          placeholder="e.g. name@company.com or +92 300 1234567"
+          value={contact}
+          onChange={(e) => setContact(e.target.value)}
         />
       </div>
+
       <div>
+        <label className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
+          Service Needed
+        </label>
+        <select
+          className={`form-select py-3 px-3 rounded-3 ${
+            darkTheme ? 'bg-dark text-white border-secondary' : 'bg-white text-dark border'
+          }`}
+          value={service}
+          onChange={(e) => setService(e.target.value)}
+        >
+          {OFFICIAL_SERVICES.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label className={`form-label fw-semibold small ${darkTheme ? 'text-white' : 'text-dark'}`}>
+          Project Details
+        </label>
         <textarea
-          className={`form-control border-bottom ${darkTheme ? 'border-white text-white' : 'border-dark'}`}
-          placeholder="Tell us about your project"
-          rows="3"
+          className={inputClass}
+          placeholder="Tell us about your business goals, timeline, and what you need built..."
+          rows="4"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         ></textarea>
       </div>
 
       {error && (
-        <div className="alert alert-danger mb-0 py-2 px-3 fs-4" role="alert">
+        <div className="alert alert-danger mb-0 py-2 px-3 small" role="alert">
           {error}
         </div>
       )}
 
-      <div>
+      <div className="pt-1">
         <button
           type="submit"
           disabled={submitting}
-          className="btn w-100 justify-content-center"
+          className="sitely-btn-primary w-100 py-3"
         >
-          <span className="btn-text">
-            {submitting ? 'Sending message...' : 'Submit message'}
-          </span>
-          <iconify-icon
-            icon="lucide:arrow-up-right"
-            className="btn-icon bg-white text-dark round-52 rounded-circle hstack justify-content-center fs-7 shadow-sm"
-          ></iconify-icon>
+          <span>{submitting ? 'Sending Inquiry...' : 'Send Project Inquiry'}</span>
+          <ArrowUpRight size={18} className="btn-arrow" />
         </button>
       </div>
 
       {submittedInfo && (
-        <div className="form-feedback-alert success mt-2 p-4 rounded-3 border bg-white">
-          <div className="d-flex align-items-start gap-3">
-            <iconify-icon
-              icon="lucide:check-circle"
-              className="fs-7 text-primary flex-shrink-0 mt-1"
-            ></iconify-icon>
-            <div>
-              <h5 className="mb-1 fw-bold text-dark">Message Received!</h5>
-              <p className="mb-2 text-dark opacity-85">
-                Thank you, {submittedInfo.name}! Your inquiry has been logged. Our engineering and
-                design team will review your requirements and respond at{' '}
-                <strong>{submittedInfo.email}</strong> promptly.
-              </p>
-              <p className="mb-0 fs-3 text-muted">
-                Direct contact:{' '}
-                <a href="mailto:sitelydigitalstudio@gmail.com" className="text-primary fw-bold">
-                  sitelydigitalstudio@gmail.com
-                </a>
-              </p>
+        <div className="mt-2 p-3 rounded-3 border bg-light text-dark">
+          <div className="d-flex align-items-start gap-2">
+            <CheckCircle2 size={20} color="#F06449" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <div className="small">
+              <strong className="d-block mb-1">Inquiry Received!</strong>
+              Thank you, {submittedInfo.name}. We have noted your interest in{' '}
+              <strong>{submittedInfo.service}</strong> and will reach out via{' '}
+              <strong>{submittedInfo.contact}</strong>.
             </div>
           </div>
         </div>

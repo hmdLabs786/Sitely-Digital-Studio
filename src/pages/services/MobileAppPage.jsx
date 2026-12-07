@@ -1,193 +1,53 @@
+import ServicePageTemplate from '../../components/ServicePageTemplate';
+
 export default function MobileAppPage() {
   return (
-    <>
-
-<section className="banner-section banner-inner-section position-relative overflow-hidden d-flex align-items-end" style={{background: 'linear-gradient(135deg, #101A33 0%, #172445 100%)', minHeight: '520px'}}>
-
-<div className="hero-video-wrapper">
-<video autoPlay="" className="hero-video-bg" loop="" muted="" playsInline="" preload="metadata">
-<source src="/assets/video/video.mp4" type="video/mp4"/>
-</video>
-<div className="hero-video-overlay"></div>
-</div>
-<div className="hero-canvas-bg">
-<div className="hero-grid-mesh"></div>
-<div className="hero-gradient-orb orb-1"></div>
-<div className="hero-gradient-orb orb-2"></div>
-</div>
-<div className="container position-relative z-1">
-<div className="d-flex flex-column gap-3 pb-5 pb-xl-10">
-<nav aria-label="breadcrumb">
-<ol className="breadcrumb mb-2">
-<li className="breadcrumb-item"><a className="text-white text-opacity-75 text-decoration-none fs-4" href="/">Home</a></li>
-<li className="breadcrumb-item"><a className="text-white text-opacity-75 text-decoration-none fs-4" href="/#services">Services</a></li>
-<li aria-current="page" className="breadcrumb-item active text-primary fs-4">Mobile Application Development</li>
-</ol>
-</nav>
-<div className="d-flex align-items-center gap-3">
-<span className="badge bg-primary text-white px-3 py-2 fs-3 rounded-pill">Service 03</span>
-<span className="text-white text-opacity-75 fs-4">iOS • Android • Cross-Platform</span>
-</div>
-<h1 className="display-4 fw-bold text-white mb-2 lh-sm">
-            Mobile Application Development in Karachi
-          </h1>
-<p className="fs-5 text-white text-opacity-80 mb-4 col-lg-9 col-xl-8">
-            Reach customers directly on their smartphones. We build fast, intuitive Android and iOS applications with single codebase efficiency, offline resilience, and clean user interfaces.
-          </p>
-<div className="d-flex flex-wrap gap-3">
-<a className="btn btn-primary px-4 py-3 fw-bold fs-4 hstack gap-2 text-white shadow-sm" href="https://wa.me/923092792622?text=Hi%20Sitely%20Digital%20Studio,%20I%20would%20like%20to%20discuss%20a%20mobile%20app%20development%20project." rel="noopener noreferrer" target="_blank">
-<iconify-icon className="fs-5" icon="logos:whatsapp-icon"></iconify-icon>
-<span>Discuss App Concept</span>
-</a>
-<a className="btn btn-outline-light px-4 py-3 fw-bold fs-4 hstack gap-2" href="tel:+923092792622">
-<iconify-icon className="fs-5" icon="lucide:phone-call"></iconify-icon>
-<span>Call Our Studio</span>
-</a>
-</div>
-</div>
-</div>
-</section>
-<section className="py-5 py-lg-10 bg-light">
-<div className="container">
-<div className="row align-items-center g-5">
-<div className="col-lg-6">
-<span className="text-primary fw-bold text-uppercase fs-3 letter-spacing-1 d-block mb-2">Cross-Platform Efficiency</span>
-<h2 className="display-6 fw-bold text-dark mb-4">Native performance without doubling your budget</h2>
-<p className="fs-5 text-dark opacity-85 mb-4">
-              Building separate apps for iOS and Android from scratch usually requires two development teams and double the maintenance cost. For Pakistani businesses, restaurants, and startups, this slows down growth.
-            </p>
-<p className="fs-5 text-dark opacity-85 mb-0">
-              Sitely Digital Studio utilizes modern cross-platform mobile frameworks to deliver responsive, smooth applications from a single, unified codebase. You get fast deployment on both Google Play Store and Apple App Store at half the time and cost.
-            </p>
-</div>
-<div className="col-lg-6">
-<div className="p-5 bg-white rounded-4 shadow-sm border border-secondary border-opacity-10">
-<h3 className="fs-5 fw-bold text-dark mb-4 hstack gap-2">
-<iconify-icon className="text-primary fs-7" icon="lucide:smartphone"></iconify-icon>
-                Why Choose Sitely For Your App
-              </h3>
-<ul className="list-unstyled d-flex flex-column gap-3 mb-0">
-<li className="hstack gap-3 align-items-start">
-<iconify-icon className="text-success fs-6 mt-1 flex-shrink-0" icon="lucide:check-circle-2"></iconify-icon>
-<div>
-<strong className="text-dark d-block fs-4">Single Codebase (iOS &amp; Android)</strong>
-<span className="text-muted fs-3">Consistent design and logic across all devices, reducing maintenance and update friction.</span>
-</div>
-</li>
-<li className="hstack gap-3 align-items-start">
-<iconify-icon className="text-success fs-6 mt-1 flex-shrink-0" icon="lucide:check-circle-2"></iconify-icon>
-<div>
-<strong className="text-dark d-block fs-4">Offline &amp; Low-Bandwidth Support</strong>
-<span className="text-muted fs-3">Local data caching that keeps the app responsive even during intermittent Pakistani network connections.</span>
-</div>
-</li>
-<li className="hstack gap-3 align-items-start">
-<iconify-icon className="text-success fs-6 mt-1 flex-shrink-0" icon="lucide:check-circle-2"></iconify-icon>
-<div>
-<strong className="text-dark d-block fs-4">Push Notifications &amp; Alerts</strong>
-<span className="text-muted fs-3">Send deal announcements, order status updates, and reminders directly to your users' lock screens.</span>
-</div>
-</li>
-<li className="hstack gap-3 align-items-start">
-<iconify-icon className="text-success fs-6 mt-1 flex-shrink-0" icon="lucide:check-circle-2"></iconify-icon>
-<div>
-<strong className="text-dark d-block fs-4">Backend API &amp; Database Integration</strong>
-<span className="text-muted fs-3">Secure authentication, cloud database syncing, and admin dashboard connectivity.</span>
-</div>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section className="py-5 py-lg-11">
-<div className="container">
-<div className="text-center max-w-700 mx-auto mb-5 pb-3">
-<span className="text-primary fw-bold text-uppercase fs-3 letter-spacing-1 d-block mb-2">Capabilities</span>
-<h2 className="display-6 fw-bold text-dark mb-3">Mobile app solutions we develop</h2>
-<p className="fs-5 text-dark opacity-75 mb-0">From customer-facing ordering apps to internal business field management tools.</p>
-</div>
-<div className="row g-4">
-<div className="col-md-6 col-lg-4">
-<div className="p-4 p-xl-5 bg-white rounded-4 border border-secondary border-opacity-10 h-100 shadow-sm d-flex flex-column">
-<div className="round-56 rounded-3 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center text-primary mb-4">
-<iconify-icon className="fs-8" icon="solar:shop-2-linear"></iconify-icon>
-</div>
-<h3 className="fs-5 fw-bold text-dark mb-2">Retail &amp; Fashion Apps</h3>
-<p className="text-muted fs-4 mb-0 flex-grow-1">Mobile shopping apps for clothing brands with categorized collections, wishlist saving, and streamlined checkout.</p>
-</div>
-</div>
-<div className="col-md-6 col-lg-4">
-<div className="p-4 p-xl-5 bg-white rounded-4 border border-secondary border-opacity-10 h-100 shadow-sm d-flex flex-column">
-<div className="round-56 rounded-3 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center text-primary mb-4">
-<iconify-icon className="fs-8" icon="solar:cup-hot-linear"></iconify-icon>
-</div>
-<h3 className="fs-5 fw-bold text-dark mb-2">Food &amp; Restaurant Ordering</h3>
-<p className="text-muted fs-4 mb-0 flex-grow-1">Digital menu selection, meal customizations, delivery address pin, and live driver tracking without third-party commission gouging.</p>
-</div>
-</div>
-<div className="col-md-6 col-lg-4">
-<div className="p-4 p-xl-5 bg-white rounded-4 border border-secondary border-opacity-10 h-100 shadow-sm d-flex flex-column">
-<div className="round-56 rounded-3 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center text-primary mb-4">
-<iconify-icon className="fs-8" icon="solar:calendar-date-linear"></iconify-icon>
-</div>
-<h3 className="fs-5 fw-bold text-dark mb-2">Clinic &amp; Booking Portals</h3>
-<p className="text-muted fs-4 mb-0 flex-grow-1">Patient appointment booking, doctor schedules, test result downloads, and clinic visiting hours for healthcare providers.</p>
-</div>
-</div>
-<div className="col-md-6 col-lg-4">
-<div className="p-4 p-xl-5 bg-white rounded-4 border border-secondary border-opacity-10 h-100 shadow-sm d-flex flex-column">
-<div className="round-56 rounded-3 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center text-primary mb-4">
-<iconify-icon className="fs-8" icon="solar:users-group-rounded-linear"></iconify-icon>
-</div>
-<h3 className="fs-5 fw-bold text-dark mb-2">Field Staff &amp; Delivery Tracking</h3>
-<p className="text-muted fs-4 mb-0 flex-grow-1">Rider and technician apps with real-time GPS check-ins, delivery confirmation signatures, and dispatch coordination.</p>
-</div>
-</div>
-<div className="col-md-6 col-lg-4">
-<div className="p-4 p-xl-5 bg-white rounded-4 border border-secondary border-opacity-10 h-100 shadow-sm d-flex flex-column">
-<div className="round-56 rounded-3 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center text-primary mb-4">
-<iconify-icon className="fs-8" icon="solar:bell-bing-linear"></iconify-icon>
-</div>
-<h3 className="fs-5 fw-bold text-dark mb-2">Customer Loyalty &amp; Rewards</h3>
-<p className="text-muted fs-4 mb-0 flex-grow-1">Digital punch cards, reward points, discount vouchers, and personalized push notifications to boost repeat sales.</p>
-</div>
-</div>
-<div className="col-md-6 col-lg-4">
-<div className="p-4 p-xl-5 bg-white rounded-4 border border-secondary border-opacity-10 h-100 shadow-sm d-flex flex-column">
-<div className="round-56 rounded-3 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center text-primary mb-4">
-<iconify-icon className="fs-8" icon="solar:server-square-linear"></iconify-icon>
-</div>
-<h3 className="fs-5 fw-bold text-dark mb-2">Admin Dashboard Sync</h3>
-<p className="text-muted fs-4 mb-0 flex-grow-1">Web-based control panel to manage registered users, update prices, broadcast push messages, and view real-time orders.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section className="py-5 py-lg-10" style={{background: 'linear-gradient(135deg, #101A33 0%, #16223D 100%)'}}>
-<div className="container">
-<div className="p-5 p-xl-6 rounded-4 text-center text-md-start d-flex flex-column flex-md-row align-items-center justify-content-between gap-4" style={{border: '1px solid rgba(255, 255, 255, 0.12)'}}>
-<div>
-<span className="badge bg-primary text-white mb-2">Get Started</span>
-<h3 className="text-white fw-bold mb-2">Have a mobile app concept for your business?</h3>
-<p className="text-white text-opacity-80 fs-4 mb-0">Consult directly with Sitely Digital Studio in Karachi for technical planning and cost estimates.</p>
-</div>
-<div className="hstack gap-3 flex-wrap justify-content-center justify-content-md-end">
-<a className="btn btn-primary px-4 py-3 fw-bold fs-4 hstack gap-2 text-white" href="https://wa.me/923092792622?text=Hi%20Sitely%20Digital%20Studio,%20I%20would%20like%20to%20discuss%20a%20mobile%20app%20development%20project." rel="noopener noreferrer" target="_blank">
-<iconify-icon className="fs-5" icon="logos:whatsapp-icon"></iconify-icon>
-              Chat on WhatsApp
-            </a>
-<a className="btn btn-outline-light px-4 py-3 fw-bold fs-4 hstack gap-2" href="tel:+923092792622">
-<iconify-icon className="fs-5" icon="lucide:phone-call"></iconify-icon>
-              +92 309 2792622
-            </a>
-</div>
-</div>
-</div>
-</section>
-
-    </>
+    <ServicePageTemplate
+      badge="Service 03"
+      breadcrumb="Mobile App Development"
+      title="Mobile App Development"
+      subtitle="Put your brand directly on your customers’ phones for repeat orders, loyalty, and effortless shopping."
+      problemTitle="Why Businesses Miss Repeat Orders"
+      problemPoints={[
+        'Relying only on social feeds means customers easily forget your brand between purchases.',
+        'Clunky ordering experiences that frustrate people on their phones.',
+        'Manual order tracking that slows down your team as daily volume grows.',
+      ]}
+      solutionTitle="Apps Built for Repeat Business"
+      solutionPoints={[
+        'One smooth mobile app that works on both Android and iOS phones.',
+        'Simple, thumb-friendly screens that make reordering effortless.',
+        'Real-time order and customer updates connected to your business workflow.',
+      ]}
+      features={[
+        {
+          icon: 'lucide:smartphone',
+          title: 'Android & iOS Ready',
+          description: 'Reach every customer regardless of whether they use an Android phone or an iPhone.',
+        },
+        {
+          icon: 'lucide:database',
+          title: 'Streamlined Operations',
+          description: 'Keep orders, bookings, and customer details organized in one place.',
+        },
+        {
+          icon: 'lucide:shield-check',
+          title: 'Full Business Ownership',
+          description: 'Complete ownership of your app and store accounts upon launch.',
+        },
+      ]}
+      faqs={[
+        {
+          question: 'Will the app work on both Android and iOS?',
+          answer: 'Yes. We build mobile apps that run smoothly on both Android and iOS devices.',
+        },
+        {
+          question: 'Can the app connect to our existing website or ordering flow?',
+          answer: 'Yes. We can connect your mobile app to your existing store, menu, or business workflow.',
+        },
+      ]}
+      ctaTitle="Ready to Put Your Brand on Customers’ Phones?"
+      ctaSubtitle="Discuss your app idea with our team and get a clear, practical roadmap."
+    />
   );
 }

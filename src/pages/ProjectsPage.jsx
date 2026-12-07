@@ -1,172 +1,108 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
+import PageBanner from '../components/PageBanner';
+import { SlideIn, ImageReveal, TiltCard } from '../components/MotionPrimitives';
 
 export default function ProjectsPage() {
-  const [filter, setFilter] = useState('all');
-
-  const filteredProjects = PROJECTS.filter((project) => {
-    if (filter === 'web') return project.platform === 'Web Application';
-    if (filter === 'mobile') return project.platform !== 'Web Application';
-    return true;
-  });
-
-  const webCount = PROJECTS.filter((p) => p.platform === 'Web Application').length;
-  const mobileCount = PROJECTS.filter((p) => p.platform !== 'Web Application').length;
-
   return (
-    <>
-      <section className="banner-section banner-inner-section position-relative overflow-hidden d-flex align-items-end bg-dark">
-        <div className="container position-relative z-1 py-5 py-lg-8">
-          <div className="d-flex flex-column gap-4 pb-5 pb-xl-8">
-            <div className="row align-items-center">
-              <div className="col-xl-8">
-                <div className="d-flex align-items-center gap-4">
-                  <img
-                    alt=""
-                    className="img-fluid animate-spin"
-                    height="36"
-                    width="36"
-                    src="/assets/images/svgs/primary-leaf.svg"
-                  />
-                  <p className="mb-0 text-white fs-5 text-opacity-85">
-                    Studio Portfolio — Interactive Demos &amp; Prototypes
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="d-flex align-items-end gap-3">
-              <h1 className="mb-0 fs-16 text-white lh-1">Projects</h1>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageBanner
+        badge="Portfolio"
+        breadcrumb="Projects"
+        title="Web & Mobile Applications Built for Real Workflows"
+        subtitle="Explore our interactive web demos, restaurant ordering systems, studio booking dashboards, and mobile app prototypes."
+        showCtas
+      />
 
-      <section className="project py-5 py-lg-11 py-xl-12">
+      <section className="sitely-section sitely-section-cloud">
         <div className="container">
-          <div className="d-flex flex-wrap align-items-center justify-content-between gap-4 mb-8">
-            <div className="d-flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setFilter('all')}
-                className={`btn rounded-pill px-4 py-2 fw-semibold ${
-                  filter === 'all' ? 'btn-primary text-white' : 'btn-outline-dark'
-                }`}
-              >
-                All ({PROJECTS.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilter('web')}
-                className={`btn rounded-pill px-4 py-2 fw-semibold ${
-                  filter === 'web' ? 'btn-primary text-white' : 'btn-outline-dark'
-                }`}
-              >
-                Web Applications ({webCount})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilter('mobile')}
-                className={`btn rounded-pill px-4 py-2 fw-semibold ${
-                  filter === 'mobile' ? 'btn-primary text-white' : 'btn-outline-dark'
-                }`}
-              >
-                Mobile App ({mobileCount})
-              </button>
-            </div>
-          </div>
+          <div className="row g-4 g-lg-5">
+            {PROJECTS.map((project, idx) => (
+              <div key={project.slug} className="col-12 col-md-6 sitely-editorial-project">
+                <SlideIn direction="up" delay={idx * 0.08}>
+                  <TiltCard className="rounded-4">
+                    <ImageReveal delay={idx * 0.08}>
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="sitely-editorial-frame d-block mb-3 text-decoration-none"
+                      >
+                        <img src={project.banner} alt={project.title} />
+                        <span className="sitely-editorial-badge">{project.typeBadge}</span>
+                      </Link>
+                    </ImageReveal>
+                  </TiltCard>
 
-          <div className="row g-5">
-            {filteredProjects.map((project) => (
-              <div key={project.slug} className="col-12 col-lg-6 mb-4">
-                <div className="portfolio d-flex flex-column gap-4 h-100">
-                  <div className="portfolio-img position-relative overflow-hidden rounded-4 shadow-sm">
-                    <img
-                      src={project.banner}
-                      alt={`${project.title} — ${project.subtitle}`}
-                      className="img-fluid w-100"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="portfolio-overlay">
-                      {project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="position-absolute top-50 start-50 translate-middle bg-primary round-64 rounded-circle hstack justify-content-center text-decoration-none"
-                          aria-label={`Launch ${project.title} Live Demo`}
-                        >
-                          <iconify-icon icon="lucide:arrow-up-right" className="fs-8 text-white"></iconify-icon>
-                        </a>
-                      ) : (
-                        <Link
-                          to={`/projects/${project.slug}`}
-                          className="position-absolute top-50 start-50 translate-middle bg-primary round-64 rounded-circle hstack justify-content-center text-decoration-none"
-                          aria-label={`View ${project.title} Details`}
-                        >
-                          <iconify-icon icon="lucide:arrow-up-right" className="fs-8 text-white"></iconify-icon>
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="portfolio-details d-flex flex-column gap-3 flex-grow-1">
-                    <div className="hstack gap-2 flex-wrap">
-                      <span className="badge border bg-white text-dark">{project.category}</span>
-                      <span className="badge border border-primary bg-white text-primary">
-                        {project.typeBadge}
+                  <div className="px-1">
+                    <div className="d-flex align-items-center justify-content-between gap-2 mb-1">
+                      <h2 className="h4 fw-bold mb-0" style={{ color: '#101A33' }}>
+                        {project.title}
+                      </h2>
+                      <span className="small fw-semibold" style={{ color: '#4B5563' }}>
+                        {project.platform}
                       </span>
                     </div>
-                    <h3 className="mb-0 text-dark fw-bold">
-                      {project.title} — {project.subtitle}
-                    </h3>
-                    <p className="mb-0 text-dark opacity-85 fs-4">{project.summary}</p>
-                    <div className="d-flex flex-wrap gap-2">
+                    <p className="small fw-semibold mb-2" style={{ color: '#F06449' }}>
+                      {project.subtitle}
+                    </p>
+                    <p className="small mb-3" style={{ color: '#4B5563', lineHeight: 1.65 }}>
+                      {project.summary}
+                    </p>
+
+                    <div className="d-flex flex-wrap gap-2 mb-3">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="badge bg-light-gray text-dark fw-medium px-3 py-2 rounded-2"
+                          className="px-2 py-1 rounded-2 small fw-medium"
+                          style={{
+                            backgroundColor: '#FFFFFF',
+                            border: '1px solid #E5E7EB',
+                            color: '#101A33',
+                            fontSize: '0.75rem',
+                          }}
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
 
-                    <div className="d-flex flex-wrap align-items-center gap-3 mt-auto pt-2">
+                    <div className="d-flex flex-wrap align-items-center gap-2">
                       {project.liveUrl ? (
-                        <>
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn-primary text-white rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2"
-                          >
-                            <span>Live Demo &#8599;</span>
-                          </a>
-                          <Link
-                            to={`/projects/${project.slug}`}
-                            className="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold"
-                          >
-                            Project Details &rarr;
-                          </Link>
-                        </>
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="sitely-btn-primary py-2 px-3"
+                          style={{ fontSize: '0.875rem' }}
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight size={15} className="btn-arrow" />
+                        </a>
                       ) : (
                         <Link
                           to={`/projects/${project.slug}`}
-                          className="btn btn-primary text-white rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2"
+                          className="sitely-btn-primary py-2 px-3"
+                          style={{ fontSize: '0.875rem' }}
                         >
-                          <span>View App Screenshots &amp; Details &rarr;</span>
+                          <span>App Screenshots &amp; Details</span>
+                          <ArrowRight size={15} />
                         </Link>
                       )}
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="sitely-btn-outline py-2 px-3"
+                        style={{ fontSize: '0.875rem' }}
+                      >
+                        <span>Project Details</span>
+                      </Link>
                     </div>
                   </div>
-                </div>
+                </SlideIn>
               </div>
             ))}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

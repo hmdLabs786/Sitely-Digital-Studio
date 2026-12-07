@@ -1,5 +1,8 @@
 import { useParams, Link } from 'react-router-dom';
+import { CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
+import PageBanner from '../components/PageBanner';
+import { SlideIn, ImageReveal } from '../components/MotionPrimitives';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
@@ -7,182 +10,162 @@ export default function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <section className="py-12 bg-light-gray min-vh-100 d-flex align-items-center">
-        <div className="container text-center">
-          <h1 className="mb-3 fw-bold text-dark">Project Not Found</h1>
-          <p className="mb-5 text-dark text-opacity-75 fs-5">
-            The requested studio demonstration could not be found.
-          </p>
-          <Link to="/projects" className="btn btn-primary text-white rounded-pill px-5 py-3 fw-bold">
-            Back to Projects
-          </Link>
-        </div>
-      </section>
+      <div>
+        <PageBanner
+          badge="Not Found"
+          breadcrumb="Projects"
+          title="Project Not Found"
+          subtitle="The requested project could not be found."
+        />
+        <section className="sitely-section text-center">
+          <div className="container">
+            <Link to="/projects" className="sitely-btn-primary">
+              <span>Back to Projects</span>
+            </Link>
+          </div>
+        </section>
+      </div>
     );
   }
 
   return (
-    <>
-      <section className="banner-section banner-inner-section position-relative overflow-hidden d-flex align-items-end bg-dark">
-        <div className="container position-relative z-1 py-5 py-lg-8">
-          <div className="d-flex flex-column gap-4 pb-5 pb-xl-8">
-            <div className="d-flex flex-wrap align-items-center gap-3">
-              <span className="badge rounded-pill bg-white bg-opacity-10 text-white px-3 py-2 fw-medium">
-                {project.category}
-              </span>
-              <span
-                className="badge rounded-pill px-3 py-2 fw-semibold"
-                style={{ backgroundColor: '#F06449', color: '#FFFFFF' }}
-              >
-                {project.typeBadge}
-              </span>
-            </div>
-            <div>
-              <h1 className="mb-2 fs-15 text-white lh-1">{project.title}</h1>
-              <p className="mb-0 text-white text-opacity-85 fs-6">{project.subtitle}</p>
-            </div>
-            <div className="d-flex flex-wrap gap-3 pt-2">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary text-white rounded-pill px-5 py-3 fw-bold d-inline-flex align-items-center gap-2"
-                >
-                  <span>Launch Live Demo &#8599;</span>
-                </a>
-              )}
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline-light rounded-pill px-5 py-3 fw-semibold d-inline-flex align-items-center gap-2"
-                >
-                  <iconify-icon icon="lucide:github" className="fs-5"></iconify-icon>
-                  <span>Source Repository</span>
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageBanner
+        badge={project.typeBadge}
+        breadcrumb={project.title}
+        title={project.title}
+        subtitle={project.subtitle}
+      />
 
-      <section className="project-detail py-5 py-lg-11 py-xl-12 bg-white">
+      <section className="sitely-section sitely-section-cloud">
         <div className="container">
-          <div className="row g-5">
-            <div className="col-lg-8">
-              <div className="d-flex flex-column gap-6">
-                <div className="rounded-4 overflow-hidden shadow-sm">
+          <div className="row g-4 g-lg-5">
+            <div className="col-12 col-lg-8">
+              <SlideIn direction="left">
+                <ImageReveal className="sitely-card p-3 p-md-4 mb-4">
                   <img
                     src={project.banner}
-                    alt={`${project.title} — ${project.subtitle}`}
-                    className="img-fluid w-100"
+                    alt={project.title}
+                    className="w-100 rounded-3 d-block"
+                    style={{ maxHeight: '420px', objectFit: 'cover' }}
                   />
-                </div>
+                </ImageReveal>
 
-                <div>
-                  <span className="badge bg-light-gray text-dark border px-3 py-2 rounded-pill mb-3">
-                    {project.typeBadge} — Studio Demonstration
-                  </span>
-                  <h2 className="mb-3 fw-bold text-dark">Overview</h2>
-                  <p className="fs-5 text-dark text-opacity-85 lh-lg mb-0">
+                <div className="sitely-card p-4 p-md-5 mb-4">
+                  <h2 className="h4 fw-bold mb-3" style={{ color: '#101A33' }}>
+                    Project Overview
+                  </h2>
+                  <p className="mb-4" style={{ color: '#4B5563', lineHeight: 1.75 }}>
                     {project.description}
                   </p>
-                </div>
 
-                <div>
-                  <h3 className="mb-4 fw-bold text-dark">Key Features</h3>
-                  <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
-                    {project.features.map((feature) => (
-                      <li key={feature} className="d-flex align-items-start gap-3">
-                        <iconify-icon
-                          icon="lucide:check-circle-2"
-                          className="fs-6 text-primary flex-shrink-0 mt-1"
-                        ></iconify-icon>
-                        <span className="fs-5 text-dark">{feature}</span>
+                  <h3 className="h5 fw-bold mb-3" style={{ color: '#101A33' }}>
+                    Key Capabilities
+                  </h3>
+                  <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
+                    {project.features.map((feat) => (
+                      <li key={feat} className="d-flex align-items-start gap-2">
+                        <CheckCircle2
+                          size={18}
+                          color="#F06449"
+                          style={{ flexShrink: 0, marginTop: '3px' }}
+                        />
+                        <span style={{ color: '#111827' }}>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {project.hasScreenshots && (
-                  <div className="pt-4">
-                    <h3 className="mb-4 fw-bold text-dark">App Screenshots Showcase</h3>
-                    {project.screenshots && project.screenshots.length > 0 ? (
-                      <div className="row g-4">
-                        {project.screenshots.map((src, idx) => (
-                          <div key={idx} className="col-6 col-md-4">
-                            <div className="border rounded-4 overflow-hidden shadow-sm bg-light-gray p-2">
-                              <img
-                                src={src}
-                                alt={`${project.title} screenshot ${idx + 1}`}
-                                className="img-fluid rounded-3 w-100"
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div
-                        className="p-6 rounded-4 border text-center d-flex flex-column align-items-center justify-content-center gap-3"
-                        style={{ backgroundColor: '#F7F8FC', minHeight: '260px' }}
-                      >
-                        <iconify-icon
-                          icon="lucide:smartphone"
-                          className="fs-11 text-primary"
-                        ></iconify-icon>
-                        <h4 className="mb-0 fw-bold text-dark">
-                          Mobile App Screenshots — Coming Soon
-                        </h4>
-                        <p className="mb-0 text-dark text-opacity-75 fs-4" style={{ maxWidth: '480px' }}>
-                          High-resolution Android app screenshots for {project.title} are being
-                          prepared for this mobile-frame gallery.
-                        </p>
-                      </div>
-                    )}
+                {/* Screenshots strictly for DukaanGo */}
+                {project.hasScreenshots && project.screenshots?.length > 0 && (
+                  <div className="sitely-card p-4 p-md-5">
+                    <h3 className="h5 fw-bold mb-4" style={{ color: '#101A33' }}>
+                      Mobile App Screens
+                    </h3>
+                    <div className="row g-3">
+                      {project.screenshots.map((shot, idx) => (
+                        <div key={shot} className="col-6 col-md-4">
+                          <img
+                            src={shot}
+                            alt={`${project.title} screen ${idx + 1}`}
+                            className="w-100 rounded-3 border"
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
-              </div>
+              </SlideIn>
             </div>
 
-            <div className="col-lg-4">
-              <div className="p-5 rounded-4 bg-light-gray border d-flex flex-column gap-4">
-                <h4 className="mb-0 fw-bold text-dark">Project Specifications</h4>
-                <div className="border-top pt-3">
-                  <p className="mb-1 text-dark text-opacity-60 fs-3">Platform</p>
-                  <p className="mb-0 fw-semibold text-dark fs-5">{project.platform}</p>
-                </div>
-                <div className="border-top pt-3">
-                  <p className="mb-1 text-dark text-opacity-60 fs-3">Category</p>
-                  <p className="mb-0 fw-semibold text-dark fs-5">{project.category}</p>
-                </div>
-                <div className="border-top pt-3">
-                  <p className="mb-2 text-dark text-opacity-60 fs-3">Technology Stack</p>
-                  <div className="d-flex flex-wrap gap-2">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="badge bg-white text-dark border px-3 py-2 rounded-2 fw-medium"
+            <div className="col-12 col-lg-4">
+              <SlideIn direction="right">
+                <div className="sitely-card p-4 mb-4">
+                  <h3 className="h5 fw-bold mb-3" style={{ color: '#101A33' }}>
+                    Project Details
+                  </h3>
+                  <div className="d-flex flex-column gap-3 mb-4 small">
+                    <div>
+                      <div className="fw-semibold" style={{ color: '#4B5563' }}>
+                        Category
+                      </div>
+                      <div className="fw-bold" style={{ color: '#101A33' }}>
+                        {project.category}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="fw-semibold" style={{ color: '#4B5563' }}>
+                        Platform
+                      </div>
+                      <div className="fw-bold" style={{ color: '#101A33' }}>
+                        {project.platform}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="fw-semibold mb-2" style={{ color: '#4B5563' }}>
+                        Tech Stack
+                      </div>
+                      <div className="d-flex flex-wrap gap-2">
+                        {project.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-1 rounded-2 fw-medium"
+                            style={{
+                              backgroundColor: '#F7F8FC',
+                              border: '1px solid #E5E7EB',
+                              color: '#101A33',
+                              fontSize: '0.75rem',
+                            }}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="d-flex flex-column gap-2">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="sitely-btn-primary w-100"
                       >
-                        {tech}
-                      </span>
-                    ))}
+                        <span>Open Live Demo</span>
+                        <ArrowUpRight size={17} />
+                      </a>
+                    )}
+                    <Link to="/contact" className="sitely-btn-outline w-100">
+                      <span>Request Similar Build</span>
+                    </Link>
                   </div>
                 </div>
-                <div className="border-top pt-4">
-                  <Link
-                    to="/projects"
-                    className="btn btn-outline-dark w-100 rounded-pill py-2 fw-semibold"
-                  >
-                    Back to All Projects
-                  </Link>
-                </div>
-              </div>
+              </SlideIn>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

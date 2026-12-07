@@ -1,216 +1,271 @@
-import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  Menu,
+  X,
+  MessageCircle,
+  ChevronDown,
+} from 'lucide-react';
+import { ScrollProgressBar } from './MotionPrimitives';
 
-const WHATSAPP_URL =
-  'https://wa.me/923092792622?text=Hi%20Sitely,%20I%20would%20like%20to%20ask%20about%20your%20digital%20services%20for%20my%20business.';
+const SERVICES = [
+  { label: 'Website Design & Development', path: '/services/website-design-development' },
+  { label: 'E-commerce Website Development', path: '/services/ecommerce-website-development' },
+  { label: 'Mobile App Development', path: '/services/mobile-application-development' },
+  { label: 'Social Media Management', path: '/services/social-media-management' },
+  { label: 'Graphic Design & Branding', path: '/services/graphic-design-branding' },
+];
 
 export default function Navbar() {
-  const [isSticky, setIsSticky] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setIsSticky(window.scrollY >= 50);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    setMobileOpen(false);
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
+  }, [location.pathname]);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
-        setMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  const isServicesActive = location.pathname.startsWith('/services');
 
   return (
-    <header
-      className={`header border-4 border-primary border-top position-fixed start-0 top-0 w-100${
-        isSticky ? ' fixed-header' : ''
-      }`}
-    >
-      <div className="container">
-        <div className="header-wrapper d-flex align-items-center justify-content-between">
-          <div className="logo">
-            <Link to="/" className="logo-white">
-              <img
-                src="/assets/images/logos/logo-white.svg"
-                alt="Sitely Digital Studio"
-                className="img-fluid"
-                style={{ height: '32px' }}
-              />
-            </Link>
-            <Link to="/" className="logo-dark">
-              <img
-                src="/assets/images/logos/logo-dark.svg"
-                alt="Sitely Digital Studio"
-                className="img-fluid"
-                style={{ height: '32px' }}
-              />
-            </Link>
-          </div>
-
-          <div className="d-flex align-items-center gap-4">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary px-4 py-2 d-none d-sm-inline-flex align-items-center gap-2 rounded-pill fw-bold"
-              style={{ fontSize: '14px' }}
-            >
-              <iconify-icon icon="lucide:message-circle" className="fs-6"></iconify-icon>
-              <span>WhatsApp Us</span>
-            </a>
-
-            <div className="btn-group position-relative" ref={menuRef}>
-              <button
-                className="btn btn-secondary toggle-menu round-45 p-2 d-flex align-items-center justify-content-center bg-white rounded-circle"
-                type="button"
-                aria-expanded={menuOpen}
-                aria-label="Toggle navigation menu"
-                onClick={() => setMenuOpen((prev) => !prev)}
+    <header className="sitely-header-wrap">
+      {/* Top Utility Bar (Desktop Only >= 992px, constant height) */}
+      <div className="sitely-topbar d-none d-lg-block">
+        <div className="container">
+          <div className="d-flex align-items-center justify-content-between gap-2">
+            <div className="d-flex align-items-center gap-4">
+              <a
+                href="mailto:sitelydigitalstudio@gmail.com"
+                className="d-inline-flex align-items-center gap-2"
               >
-                <iconify-icon
-                  icon="tabler:menu-4"
-                  className="menu-icon fs-8 text-dark"
-                ></iconify-icon>
-              </button>
-
-              {menuOpen && (
-                <ul
-                  className="dropdown-menu dropdown-menu-end p-6 show"
-                  style={{ position: 'absolute', right: 0, top: '100%', marginTop: '8px' }}
-                >
-                  <div className="d-flex flex-column gap-6">
-                    <div className="hstack justify-content-between border-bottom pb-6">
-                      <p className="mb-0 fs-5 text-dark fw-semibold">Menu</p>
-                      <button
-                        type="button"
-                        className="btn-close opacity-75"
-                        aria-label="Close"
-                        onClick={() => setMenuOpen(false)}
-                      ></button>
-                    </div>
-                    <div className="d-flex flex-column gap-3">
-                      <ul className="header-menu list-unstyled mb-0 d-flex flex-column gap-2">
-                        <li className="header-item">
-                          <Link
-                            to="/"
-                            className="header-link hstack gap-2 fs-7 fw-bold text-dark"
-                          >
-                            <img
-                              src="/assets/images/svgs/secondary-leaf.svg"
-                              alt=""
-                              width="20"
-                              height="20"
-                              className="img-fluid animate-spin"
-                            />
-                            Home
-                          </Link>
-                        </li>
-                        <li className="header-item">
-                          <Link
-                            to="/#services"
-                            className="header-link hstack gap-2 fs-7 fw-bold text-dark"
-                          >
-                            <img
-                              src="/assets/images/svgs/secondary-leaf.svg"
-                              alt=""
-                              width="20"
-                              height="20"
-                              className="img-fluid animate-spin"
-                            />
-                            Services
-                          </Link>
-                        </li>
-                        <li className="header-item">
-                          <Link
-                            to="/projects"
-                            className="header-link hstack gap-2 fs-7 fw-bold text-dark"
-                          >
-                            <img
-                              src="/assets/images/svgs/secondary-leaf.svg"
-                              alt=""
-                              width="20"
-                              height="20"
-                              className="img-fluid animate-spin"
-                            />
-                            Work
-                          </Link>
-                        </li>
-                        <li className="header-item">
-                          <Link
-                            to="/about"
-                            className="header-link hstack gap-2 fs-7 fw-bold text-dark"
-                          >
-                            <img
-                              src="/assets/images/svgs/secondary-leaf.svg"
-                              alt=""
-                              width="20"
-                              height="20"
-                              className="img-fluid animate-spin"
-                            />
-                            About
-                          </Link>
-                        </li>
-                        <li className="header-item">
-                          <Link
-                            to="/contact"
-                            className="header-link hstack gap-2 fs-7 fw-bold text-dark"
-                          >
-                            <img
-                              src="/assets/images/svgs/secondary-leaf.svg"
-                              alt=""
-                              width="20"
-                              height="20"
-                              className="img-fluid animate-spin"
-                            />
-                            Contact
-                          </Link>
-                        </li>
-                      </ul>
-                      <div className="hstack gap-3 mt-2">
-                        <a
-                          href={WHATSAPP_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-primary text-white fs-6 w-100 justify-content-center py-2"
-                        >
-                          WhatsApp Us
-                        </a>
-                      </div>
-                    </div>
-                    <div className="d-flex flex-column gap-1">
-                      <a
-                        className="text-dark fw-semibold"
-                        href="mailto:sitelydigitalstudio@gmail.com"
-                      >
-                        sitelydigitalstudio@gmail.com
-                      </a>
-                      <a
-                        className="fs-8 text-dark fw-bold"
-                        href="https://www.facebook.com/sitelypk"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        facebook.com/sitelypk
-                      </a>
-                    </div>
-                  </div>
-                </ul>
-              )}
+                <Mail size={14} />
+                <span>sitelydigitalstudio@gmail.com</span>
+              </a>
+              <a
+                href="https://wa.me/923092792622"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="d-inline-flex align-items-center gap-2"
+              >
+                <Phone size={14} />
+                <span>+92 309 2792622</span>
+              </a>
+            </div>
+            <div className="d-flex align-items-center gap-4">
+              <span className="d-inline-flex align-items-center gap-2">
+                <MapPin size={14} />
+                <span>Karachi, Pakistan</span>
+              </span>
+              <a
+                href="https://www.facebook.com/sitelypk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sitely Digital Studio on Facebook"
+                className="d-inline-flex align-items-center gap-1"
+              >
+                <Globe size={14} />
+                <span>Facebook</span>
+              </a>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Unified Dark Frosted Sticky Navbar */}
+      <nav className="navbar navbar-expand-lg sitely-navbar sitely-navbar-dark py-3">
+        <div className="container">
+          <Link to="/" className="navbar-brand d-flex align-items-center m-0 p-0">
+            <img
+              src="/assets/images/logos/logo-white.svg"
+              alt="Sitely Digital Studio"
+              height="46"
+              className="d-block"
+            />
+          </Link>
+
+          <button
+            type="button"
+            className="navbar-toggler border-0 shadow-none p-2 d-lg-none"
+            aria-label="Toggle navigation"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X size={24} color="#FFFFFF" /> : <Menu size={24} color="#FFFFFF" />}
+          </button>
+
+          {/* Desktop Navigation */}
+          <div className="collapse navbar-collapse d-none d-lg-flex">
+            <ul className="navbar-nav mx-auto gap-1 align-items-center">
+              <li className="nav-item">
+                <NavLink to="/" end className="nav-link sitely-nav-link">
+                  Home
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink to="/about" className="nav-link sitely-nav-link">
+                  About
+                </NavLink>
+              </li>
+              <li
+                className="nav-item dropdown"
+                onMouseEnter={() => setServicesOpen(true)}
+                onMouseLeave={() => setServicesOpen(false)}
+              >
+                <button
+                  type="button"
+                  className={`nav-link sitely-nav-link dropdown-toggle bg-transparent border-0 d-flex align-items-center gap-1 ${
+                    isServicesActive ? 'active' : ''
+                  }`}
+                  aria-expanded={servicesOpen}
+                  onClick={() => setServicesOpen((prev) => !prev)}
+                >
+                  <span>Services</span>
+                </button>
+                <ul
+                  className={`dropdown-menu sitely-dark-dropdown shadow-lg rounded-3 py-2 ${
+                    servicesOpen ? 'show' : ''
+                  }`}
+                  style={{ minWidth: '280px' }}
+                >
+                  {SERVICES.map((service) => (
+                    <li key={service.path}>
+                      <NavLink
+                        to={service.path}
+                        className="dropdown-item py-2 px-3 fw-medium"
+                        style={{ fontSize: '0.9rem' }}
+                      >
+                        {service.label}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+              <li className="nav-item">
+                <NavLink to="/projects" className="nav-link sitely-nav-link">
+                  Projects
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink to="/contact" className="nav-link sitely-nav-link">
+                  Contact
+                </NavLink>
+              </li>
+            </ul>
+
+            <div className="d-flex align-items-center gap-3">
+              <Link
+                to="/contact"
+                className="fw-bold text-decoration-none text-white"
+                style={{ fontSize: '0.9375rem' }}
+              >
+                Get a Quote
+              </Link>
+              <a
+                href="https://wa.me/923092792622"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sitely-btn-primary py-2 px-4"
+              >
+                <MessageCircle size={17} />
+                <span>WhatsApp Us</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Framer Motion Mobile Drawer (< 992px) */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="d-lg-none w-100 overflow-hidden"
+              style={{
+                backgroundColor: 'rgba(11, 18, 34, 0.98)',
+                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+            >
+              <div className="container py-3 d-flex flex-column gap-2">
+                <NavLink to="/" end className="nav-link sitely-nav-link">
+                  Home
+                </NavLink>
+                <NavLink to="/about" className="nav-link sitely-nav-link">
+                  About
+                </NavLink>
+                <div>
+                  <button
+                    type="button"
+                    className={`nav-link sitely-nav-link bg-transparent border-0 w-100 d-flex align-items-center justify-content-between ${
+                      isServicesActive ? 'active' : ''
+                    }`}
+                    onClick={() => setMobileServicesOpen((prev) => !prev)}
+                  >
+                    <span>Services</span>
+                    <ChevronDown
+                      size={18}
+                      style={{
+                        transform: mobileServicesOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.2s ease',
+                      }}
+                    />
+                  </button>
+                  <AnimatePresence>
+                    {mobileServicesOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="ps-3 d-flex flex-column gap-1 overflow-hidden"
+                      >
+                        {SERVICES.map((service) => (
+                          <NavLink
+                            key={service.path}
+                            to={service.path}
+                            className="nav-link py-2 small"
+                            style={{ color: 'rgba(255, 255, 255, 0.78)' }}
+                          >
+                            {service.label}
+                          </NavLink>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+                <NavLink to="/projects" className="nav-link sitely-nav-link">
+                  Projects
+                </NavLink>
+                <NavLink to="/contact" className="nav-link sitely-nav-link">
+                  Contact
+                </NavLink>
+
+                <div className="pt-2 mt-2 border-top d-flex flex-column gap-2" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
+                  <a
+                    href="https://wa.me/923092792622"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sitely-btn-primary w-100 py-2"
+                  >
+                    <MessageCircle size={17} />
+                    <span>WhatsApp Us</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <ScrollProgressBar />
+      </nav>
     </header>
   );
 }

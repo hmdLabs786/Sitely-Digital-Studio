@@ -20,7 +20,9 @@
   "homepage": "https://github.com/hmdLabs786/Sitely#readme",
   "dependencies": {
     "bootstrap": "^5.3.9",
+    "framer-motion": "^15.0.1",
     "iconify-icon": "^3.0.5",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
